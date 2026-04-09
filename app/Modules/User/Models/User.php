@@ -21,6 +21,7 @@ class User extends Authenticatable
         'role',
         'business_name',
         'business_description',
+        'is_locked',
     ];
 
     protected $hidden = [
@@ -33,6 +34,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_locked' => 'boolean',
         ];
     }
 

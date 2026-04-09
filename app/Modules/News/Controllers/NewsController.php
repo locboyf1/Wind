@@ -27,9 +27,9 @@ class NewsController extends Controller
         return response()->json(['news' => $this->newsService->getLatestNews(3)]);
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        $news = $this->newsService->getNewsBySlug($slug);
+        $news = $this->newsService->getNewsById($id);
         if (!$news) {
             return response()->json(['message' => 'Không tìm thấy bài viết.'], 404);
         }

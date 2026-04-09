@@ -38,6 +38,9 @@ class CustomerController extends Controller
             'total_sales' => 'nullable|numeric|min:0',
         ]);
 
+        $validated['current_debt'] = $validated['current_debt'] ?? 0;
+        $validated['total_sales'] = $validated['total_sales'] ?? 0;
+
         $customer = $this->customerService->createCustomer($request->user()->id, $validated);
 
         return response()->json([
@@ -56,6 +59,9 @@ class CustomerController extends Controller
             'current_debt' => 'nullable|numeric|min:0',
             'total_sales' => 'nullable|numeric|min:0',
         ]);
+
+        $validated['current_debt'] = $validated['current_debt'] ?? 0;
+        $validated['total_sales'] = $validated['total_sales'] ?? 0;
 
         $customer = $this->customerService->updateCustomer($id, $validated);
         if (!$customer) return response()->json(['message' => 'Không tìm thấy.'], 404);

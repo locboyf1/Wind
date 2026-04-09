@@ -27,11 +27,13 @@ const Navbar = () => {
         <header className="bg-white shadow-sm sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between h-16 items-center">
-                    {/* Logo */}
-                    <Link to="/" className="flex-shrink-0 flex items-center">
-                        <span className="text-2xl font-bold text-blue-900 flex items-center">
-                            <span className="text-3xl mr-1">W</span>IND
-                        </span>
+                    {/* Logo (Scalable SVG) */}
+                    <Link to="/" className="flex-shrink-0 flex items-center transition-transform hover:scale-105">
+                        <img 
+                            src="/storage/logo.svg" 
+                            alt="WIND Logo" 
+                            className="h-16 md:h-28 w-auto py-1"
+                        />
                     </Link>
 
                     {/* Desktop Nav */}

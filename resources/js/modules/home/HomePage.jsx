@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { User, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { newsApi } from '../news/services/newsApi';
 
 const HomePage = () => {
@@ -81,9 +82,9 @@ const HomePage = () => {
                                         <h3 className="text-xl font-bold text-gray-900 mb-3 mt-4 line-clamp-2 hover:text-blue-600 cursor-pointer">{news.title}</h3>
                                         <p className="text-gray-600 text-sm mb-6 line-clamp-3">{news.excerpt}</p>
                                         <div className="mt-auto">
-                                            <a href="#" className="text-blue-900 font-semibold text-sm hover:underline inline-flex items-center">
+                                            <Link to={`/news/${news.id}/${news.slug}`} className="text-blue-900 font-semibold text-sm hover:underline inline-flex items-center">
                                                 Xem chi tiết <ChevronRight size={16} className="ml-1" />
-                                            </a>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

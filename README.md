@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Nền tảng số WIND (WIND Platform)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Chào mừng bạn đến với dự án **WIND Platform**! 
 
-## About Laravel
+File tài liệu này được tạo ra nhằm mục đích giúp **bạn** (người phát triển) và **các tác nhân AI (AI Agents)** có thể dễ dàng nắm bắt được cấu trúc, tính năng và cách vận hành của dự án này. 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Tổng quan dự án (Project Overview)
+WIND là một nền tảng web hiện đại được phát triển dựa trên kiến trúc tích hợp giữa:
+- **Backend:** PHP 8.3 & Laravel 13, tổ chức code theo cấu trúc Module (Modular Architecture) để dễ quản lý.
+- **Frontend:** React 19 kết hợp với TailwindCSS v4 và Vite để biên dịch, đi kèm thư viện React Router cho chuyển hướng trang nhanh chóng (SPA - Single Page Application).
+- **Tích hợp Trí tuệ nhân tạo (AI):** Nền tảng có sử dụng "Windy AI" với mô hình Retrieval-Augmented Generation (RAG) sử dụng Gemini Flash (tích hợp PGVector trên PostgreSQL) để lưu trữ và gợi ý ngữ cảnh.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 2. Cấu trúc thư mục (Directory Structure)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Dự án được phân chia một cách khoa học để giữ cho code gọn gàng:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 🌟 Backend (Xử lý dữ liệu)
+Được đặt chủ yếu trong thư mục `app/`. Thay vì nhồi nhét tất cả vào Controller/Model mặc định, dự án này dùng cơ chế **Module**:
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **`app/Modules/`**: Nơi chứa các tính năng lõi của hệ thống. 
+  - `AI/`: Tính năng AI & RAG, quản lý Windy AI.
+  - `CRM/`: Quản lý khách hàng / đối tác.
+  - `Course/`: Tính năng Quản lý khóa học, bài học.
+  - `Expert/`: Quản lý chuyên gia.
+  - `Group/`: Quản lý cộng đồng / hội nhóm.
+  - `News/`: Quản lý tin tức (ví dụ: quản lý link URL dạng `/news/:id/:slug`).
+  - `User/`: Quản trị thông tin người dùng / tài khoản.
+  
+*(Gợi ý: Khi cần sửa API của tính năng nào, hệ thống/AI chỉ cần truy cập thẳng vào `app/Modules/<Tên_Module>/Routes/api.php` hoặc Controller tương ứng).*
 
-## Agentic Development
+### 🎨 Frontend (Giao diện hiển thị)
+Nằm toàn bộ trong thư mục `resources/js/`:
+- **`resources/js/components/`**: Các thành phần (component) tái sử dụng linh hoạt. Ví dụ: `Navbar` (thanh điều hướng), `Footer` (chân trang)...
+- **`resources/js/admin/`**: Giao diện riêng dành cho Hệ quản trị (Admin Dashboard), ví dụ quản lý User tại `AdminUsers.jsx`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
+## 3. Các điểm nổi bật (Key Features)
+
+1. **Routing thông minh:** Url trang chi tiết được dùng dạng ID kết hợp với slug (`/resource/:id/:slug`) nhằm tăng tính chính xác khi truy vấn dữ liệu nhưng vẫn đảm bảo SEO (Tối ưu hóa công cụ tìm kiếm).
+2. **Windy AI & Tính năng RAG:** Tích hợp trực tiếp trợ lý AI. Nó có thể đọc các bài báo, khóa học từ database của bạn bằng hệ thống Queue (hàng đợi) và trả lời câu hỏi dựa trên kiến thức đó.
+3. **Thiết kế giao diện hiện đại (Modern UI):** Giao diện thân thiện, sử dụng ảnh SVG giúp logo hiển thị sắc nét, đẹp mắt trên màn hình của mọi thiết bị.
+
+---
+
+## 4. Hướng dẫn cài đặt & chạy dự án (Setup & Run)
+
+*(Nếu bạn là một sinh viên mới mở dự án ra xem, đây là trình tự để máy tính có thể chạy được dự án)*
+
+**Bước 1: Cài đặt các thư viện dùng cho dự án**
+Mở màn hình gõ lệnh (Terminal) tại thư mục gốc của dự án (`d:\Project\Wind`) và chạy tự động 2 lệnh sau:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install    # Tải các gói thư viện của PHP/Laravel
+npm install         # Tải các gói công cụ Javascript/React
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Bước 2: Cấu hình môi trường**
+- Copy file có tên `.env.example` và đổi tên bản lưu đó thành `.env`. File này là nơi chứa các cài đặt mật khẩu database, API key...
+- Sau đó, sinh khóa bảo mật an toàn cho Laravel (App Key) bằng lệnh:
+```bash
+php artisan key:generate
+```
 
-## Contributing
+**Bước 3: Cài đặt Cơ sở dữ liệu và Chạy ứng dụng**
+- Chạy lệnh này để cài toàn bộ cấu trúc bảng (table) vào cơ sở dữ liệu:
+```bash
+php artisan migrate
+```
+- Cuối cùng, khởi động cả máy chủ tải trang (Backend) lẫn giao diện React (Frontend) cùng lúc nhờ lệnh:
+```bash
+npm run dev
+```
+*(Ngay sau đó, bạn có thể truy cập vào website thông qua đường link hiện ra ở terminal - thường là `http://localhost:8000`)*
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Tín hiệu dành cho AI Agents (For AI Agents)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Phần này là lời nhắc nhanh cho các đồng nghiệp AI của tôi khi làm việc với project này trong tương lai:
+- **Công nghệ Frontend:** Sử dụng React + TailwindCSS v4 + Vite.
+- **Kiến trúc Backend:** Laravel 13, cấu trúc Module (Toàn bộ logic nghiệp vụ nằm trong `app/Modules`). Tuyệt đối tránh tạo Controller/Route ở thư mục mặc định của Laravel.
+- **Routing:** API router nằm trong thư mục Modules (ví dụ `app/Modules/User/Routes/api.php`). React UI router nằm trong Frontend dùng `react-router-dom`.
+- **Note quan trọng từ User Project Owner:** User đang là sinh viên học hỏi trải nghiệm. Khi có lỗi, hãy giúp bạn ấy bằng cách "Chỉ ra điểm sai", "Giải thích vì sao sai dễ hiểu bằng tiếng Việt và kèm ví dụ trực quan". TUYỆT ĐỐI không tự ý nhảy vào viết lại nguyên cả đoạn code khiến người học bị tụt cơ hội thực hành sửa lỗi!

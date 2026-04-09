@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('news')->group(function () {
     Route::get('/', [NewsController::class, 'index']);
     Route::get('/latest', [NewsController::class, 'latest']);
-    Route::get('/{slug}', [NewsController::class, 'show']);
+    Route::get('/{id}', [NewsController::class, 'show']);
 });
 
 Route::middleware(['auth:sanctum', 'admin'])->prefix('admin/news')->group(function () {

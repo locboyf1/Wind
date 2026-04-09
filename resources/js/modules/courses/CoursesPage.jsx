@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Star, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { courseApi } from '../courses/services/courseApi';
 
 const CoursesPage = () => {
@@ -103,9 +104,9 @@ const CoursesPage = () => {
                                                     <div className="text-xs font-bold">{course.instructor_name || 'Đang cập nhật'}</div>
                                                 </div>
                                             </div>
-                                            <button className="bg-blue-900 text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-blue-800 shrink-0 ml-2">
-                                                ĐĂNG KÝ
-                                            </button>
+                                            <Link to={`/courses/${course.id}/${course.slug}`} className="bg-blue-900 text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-blue-800 shrink-0 ml-2">
+                                                CHI TIẾT
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

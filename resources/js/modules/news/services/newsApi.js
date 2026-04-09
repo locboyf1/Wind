@@ -5,7 +5,7 @@ const API_BASE = '/api/news';
 export const newsApi = {
     getAll: (params) => axios.get(API_BASE, { params }),
     getLatest: () => axios.get(`${API_BASE}/latest`),
-    getBySlug: (slug) => axios.get(`${API_BASE}/${slug}`),
+    getById: (id) => axios.get(`${API_BASE}/${id}`),
 };
 
 export const adminNewsApi = {

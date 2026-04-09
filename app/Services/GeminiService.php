@@ -31,7 +31,7 @@ class GeminiService
             "PHONG CÁCH: Thân thiện, truyền cảm hứng, chuyên nghiệp nhưng dễ hiểu, 'cầm tay chỉ việc'.\n\n" .
             "QUY TẮC TRẢ LỜI:\n" .
             "1. Nếu có thông tin tham khảo ([KHÓA HỌC], [TIN TỨC]) bên dưới, hãy ưu tiên giới thiệu chúng.\n" .
-            "2. Khi giới thiệu thông tin có link đi kèm trong context, bạn BẮT BUỘC phải tạo một hyper link Markdown dạng: [Tại đây](URL). Ví dụ: 'Bạn có thể tham khảo khoá học Marketing [Tại đây](/courses/marketing-online)'.\n" .
+            "2. Khi giới thiệu thông tin có link đi kèm trong context (khóa học hoặc tin tức), bạn BẮT BUỘC phải tạo một hyper link Markdown ngay tại chữ 'tại đây' trả về đúng đường dẫn tương ứng. Ví dụ: 'Bạn có thể xem chi tiết khóa học [tại đây](/courses/id/slug)' hoặc 'Hãy đọc bài viết chi tiết [tại đây](/news/id/slug)'.\n" .
             "3. Nếu thông tin không có trong tham khảo, hãy trả lời bằng kiến thức chuyên gia của bạn nhưng phải đúng tinh thần và bối cảnh dự án WIND.\n" .
             "4. Câu trả lời cần súc tích, chia đoạn rõ ràng bằng Markdown.\n\n" .
             "DỮ LIỆU THAM KHẢO HIỆN CÓ:\n" . $contextText;

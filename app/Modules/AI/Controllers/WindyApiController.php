@@ -30,7 +30,7 @@ class WindyApiController extends Controller
             // 2. Query Courses (Top 3)
             $courses = DB::table('courses')
                 ->whereNotNull('embedding')
-                ->selectRaw("title, slug, description, price, embedding <-> ?::vector as distance", [$vectorStr])
+                ->selectRaw("id, title, slug, description, price, embedding <-> ?::vector as distance", [$vectorStr])
                 ->orderBy('distance')
                 ->limit(3)
                 ->get();
@@ -38,21 +38,21 @@ class WindyApiController extends Controller
             foreach ($courses as $c) {
                 if ($c->distance < 1.0) {
                     $priceStr = $c->price > 0 ? number_format($c->price) . " VNĐ" : "Miễn phí";
-                    $contexts[] = "KHÓA HỌC: '{$c->title}' (Link: /courses/{$c->slug}). Mô tả: {$c->description}. Giá: {$priceStr}";
+                    $contexts[] = "KHÓA HỌC: '{$c->title}' (Link: /courses/{$c->id}/{$c->slug}). Mô tả: {$c->description}. Giá: {$priceStr}";
                 }
             }
 
             // 3. Query News (Top 3)
             $news = DB::table('news')
                 ->whereNotNull('embedding')
-                ->selectRaw("title, slug, excerpt, embedding <-> ?::vector as distance", [$vectorStr])
+                ->selectRaw("id, title, slug, excerpt, embedding <-> ?::vector as distance", [$vectorStr])
                 ->orderBy('distance')
                 ->limit(3)
                 ->get();
 
             foreach ($news as $n) {
                 if ($n->distance < 1.0) {
-                    $contexts[] = "TIN TỨC: '{$n->title}' (Link: /news/{$n->slug}). Trích đoạn: {$n->excerpt}";
+                    $contexts[] = "TIN TỨC: '{$n->title}' (Link: /news/{$n->id}/{$n->slug}). Trích đoạn: {$n->excerpt}";
                 }
             }
         }

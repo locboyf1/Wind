@@ -31,7 +31,7 @@ class CustomerRepository extends BaseRepository
 
     public function generateCode(int $userId): string
     {
-        $count = $this->model->where('user_id', $userId)->count();
-        return 'KH' . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $maxId = $this->model->withTrashed()->max('id') ?? 0;
+        return 'KH' . str_pad($maxId + 1, 6, '0', STR_PAD_LEFT);
     }
 }

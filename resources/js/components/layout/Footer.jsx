@@ -6,7 +6,13 @@ const Footer = () => (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                 <div className="col-span-1">
-                    <Link to="/" className="text-2xl font-bold text-blue-900">WIND</Link>
+                    <Link to="/" className="inline-block mb-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
+                        <img 
+                            src="/storage/logo.svg" 
+                            alt="WIND Logo" 
+                            className="h-28 w-auto"
+                        />
+                    </Link>
                     <p className="mt-2 text-sm text-gray-500">2026 © WIND.</p>
                 </div>
                 <div>

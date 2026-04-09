@@ -55,6 +55,12 @@ class AuthService
             ]);
         }
 
+        if ($user->is_locked) {
+            throw ValidationException::withMessages([
+                'email' => ['Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.'],
+            ]);
+        }
+
         // Xóa token cũ (nếu có) để tạo mới
         $user->tokens()->delete();
         $token = $user->createToken('auth-token')->plainTextToken;

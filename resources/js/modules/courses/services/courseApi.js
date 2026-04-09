@@ -4,7 +4,7 @@ const API_BASE = '/api/courses';
 
 export const courseApi = {
     getAll: (params) => axios.get(API_BASE, { params }),
-    getBySlug: (slug) => axios.get(`${API_BASE}/${slug}`),
+    getById: (id) => axios.get(`${API_BASE}/${id}`),
 };
 
 export const adminCourseApi = {

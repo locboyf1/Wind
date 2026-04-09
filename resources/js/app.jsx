@@ -9,6 +9,7 @@ import Footer from './components/layout/Footer';
 // Pages
 import HomePage from './modules/home/HomePage';
 import CoursesPage from './modules/courses/CoursesPage';
+import CourseDetailPage from './modules/courses/CourseDetailPage';
 import GroupsPage from './modules/groups/GroupsPage';
 import ExpertsPage from './modules/experts/ExpertsPage';
 import ToolsPage from './modules/tools/ToolsPage';
@@ -17,6 +18,7 @@ import WindyAIPage from './modules/windyai/WindyAIPage';
 import LoginPage from './modules/auth/LoginPage';
 import RegisterPage from './modules/auth/RegisterPage';
 import WindyChat from './modules/ai/components/WindyChat';
+import NewsDetailPage from './modules/news/NewsDetailPage';
 
 // Admin (placeholder cho Phase 2)
 import AdminLayout from './admin/AdminLayout';
@@ -80,6 +82,8 @@ const AppLayout = () => {
                     {/* Public routes */}
                     <Route path="/" element={<HomePage />} />
                     <Route path="/courses" element={<CoursesPage />} />
+                    <Route path="/courses/:id/:slug?" element={<CourseDetailPage />} />
+                    <Route path="/news/:id/:slug?" element={<NewsDetailPage />} />
                     <Route path="/groups" element={<GroupsPage />} />
                     <Route path="/experts" element={<ExpertsPage />} />
                     <Route path="/tools" element={<ToolsPage />} />

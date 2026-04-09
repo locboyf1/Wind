@@ -28,11 +28,11 @@ class CourseController extends Controller
     }
 
     /**
-     * GET /api/courses/{slug} - Chi tiết khóa học (public)
+     * GET /api/courses/{id} - Chi tiết khóa học (public)
      */
-    public function show(string $slug): JsonResponse
+    public function show(int $id): JsonResponse
     {
-        $course = $this->courseService->getCourseBySlug($slug);
+        $course = $this->courseService->getCourseById($id);
 
         if (!$course) {
             return response()->json(['message' => 'Không tìm thấy khóa học.'], 404);

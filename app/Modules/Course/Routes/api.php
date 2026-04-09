@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 // Public routes
 Route::prefix('courses')->group(function () {
     Route::get('/', [CourseController::class, 'index']);
-    Route::get('/{slug}', [CourseController::class, 'show']);
+    Route::get('/{id}', [CourseController::class, 'show']);
 });
 
 // Admin routes (cần đăng nhập + quyền admin)

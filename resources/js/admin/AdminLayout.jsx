@@ -2,6 +2,8 @@ import React from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Settings, Users, BookOpen, FileText, MessageSquare, Home } from 'lucide-react';
 import AdminCourses from './pages/AdminCourses';
+import AdminNews from './pages/AdminNews';
+import AdminUsers from './pages/AdminUsers';
 
 const AdminSidebar = () => {
     const location = useLocation();
@@ -91,9 +93,9 @@ const AdminLayout = () => (
         <div className="flex-1 min-h-[calc(100vh-64px)] overflow-auto bg-gray-50/50 relative">
             <Routes>
                 <Route path="/" element={<AdminDashboard />} />
-                <Route path="/users" element={<AdminPlaceholder title="Người dùng" />} />
+                <Route path="/users" element={<AdminUsers />} />
                 <Route path="/courses" element={<AdminCourses />} />
-                <Route path="/news" element={<AdminPlaceholder title="Tin tức" />} />
+                <Route path="/news" element={<AdminNews />} />
                 <Route path="/groups" element={<AdminPlaceholder title="Nhóm" />} />
                 <Route path="/experts" element={<AdminPlaceholder title="Chuyên gia" />} />
             </Routes>
